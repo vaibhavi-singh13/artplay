@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARTPLAY — Your Little Art Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="floating-shapes" aria-hidden="true">
+    <span class="shape s1">✦</span><span class="shape s2">✿</span><span class="shape s3">●</span>
+    <span class="shape s4">✧</span><span class="shape s5">♥</span>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">🎨</span> ARTPLAY<span class="dot">.</span></a>
+    <nav><a href="#studio">Studio</a><a href="#inspiration">Inspiration</a><a href="#about">About</a></nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙 <span>Dark mode</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">✦ A little space to create ✦</span>
+        <h1>Make a little<br><span>art magic.</span></h1>
+        <p>Pick a colour, play with shapes, and turn your imagination into something wonderful. No rules. Just create!</p>
+        <a class="primary-btn" href="#studio">Start creating <span>↘</span></a>
+        <div class="hero-note"><span class="note-star">✳</span> Every masterpiece starts with a doodle.</div>
+      </div>
+      <div class="hero-art" aria-label="Abstract colorful artwork">
+        <div class="art-sun"></div><div class="art-blob blob-one"></div><div class="art-blob blob-two"></div>
+        <div class="art-arch"></div><div class="art-squiggle">〰</div><span class="art-spark">✦</span>
+        <span class="art-caption">made by you ♡</span>
+      </div>
+    </section>
+
+    <section class="studio-section" id="studio">
+      <div class="section-heading">
+        <div><span class="eyebrow">YOUR CREATIVE CORNER</span><h2>The doodle studio</h2></div>
+        <p>Experiment, make mistakes, and make them beautiful.</p>
+      </div>
+      <div class="studio-card">
+        <aside class="toolbar">
+          <div class="tool-group">
+            <h3>TOOLS</h3>
+            <div class="tool-grid">
+              <button class="tool active" data-tool="brush" title="Brush">🖌️<small>Brush</small></button>
+              <button class="tool" data-tool="eraser" title="Eraser">🧽<small>Eraser</small></button>
+              <button class="tool" data-tool="spray" title="Spray">✨<small>Spray</small></button>
+              <button class="tool" data-tool="line" title="Line">📏<small>Line</small></button>
+              <button class="tool" data-tool="circle" title="Circle">⚪<small>Circle</small></button>
+              <button class="tool" data-tool="rect" title="Rectangle">🟦<small>Square</small></button>
+            </div>
+          </div>
+          <div class="tool-group">
+            <h3>COLOURS</h3>
+            <div class="palette" id="palette">
+              <button class="swatch selected" style="--swatch:#ff6b8a" data-color="#ff6b8a" aria-label="Pink"></button>
+              <button class="swatch" style="--swatch:#ffbd59" data-color="#ffbd59" aria-label="Yellow"></button>
+              <button class="swatch" style="--swatch:#71c9a8" data-color="#71c9a8" aria-label="Mint"></button>
+              <button class="swatch" style="--swatch:#6ca8ff" data-color="#6ca8ff" aria-label="Blue"></button>
+              <button class="swatch" style="--swatch:#aa8bea" data-color="#aa8bea" aria-label="Purple"></button>
+              <button class="swatch" style="--swatch:#ff906b" data-color="#ff906b" aria-label="Orange"></button>
+              <button class="swatch" style="--swatch:#292638" data-color="#292638" aria-label="Ink"></button>
+              <button class="swatch" style="--swatch:#fffdf8" data-color="#fffdf8" aria-label="White"></button>
+            </div>
+            <label class="custom-color">Custom colour <input type="color" id="customColor" value="#ff6b8a"></label>
+          </div>
+          <div class="tool-group">
+            <h3>BRUSH SIZE <b id="sizeValue">8</b></h3>
+            <input type="range" id="brushSize" min="2" max="36" value="8">
+          </div>
+          <div class="tool-group">
+            <label class="check-row"><input type="checkbox" id="symmetry"> Mirror mode</label>
+          </div>
+          <div class="tool-actions">
+            <button class="soft-btn" id="undoBtn">↶ Undo</button>
+            <button class="soft-btn" id="clearBtn">⌫ Clear</button>
+            <button class="download-btn" id="downloadBtn">⬇ Save artwork</button>
+          </div>
+        </aside>
+        <div class="canvas-area">
+          <div class="canvas-top"><span><i class="live-dot"></i> YOUR CANVAS</span><span id="canvasHint">Choose a tool and let loose!</span></div>
+          <div class="canvas-wrap"><canvas id="artCanvas" width="1100" height="650"></canvas></div>
+          <div class="canvas-bottom"><span>✦ There are no wrong lines here.</span><span>ARTPLAY STUDIO · 001</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inspiration" id="inspiration">
+      <div class="section-heading">
+        <div><span class="eyebrow">NEED A LITTLE SPARK?</span><h2>Pick your inspiration</h2></div>
+        <p>Tap an idea to get a tiny creative challenge.</p>
+      </div>
+      <div class="prompt-grid">
+        <button class="prompt-card pink" data-prompt="Draw a happy little world where everything is made of candy."><span>🍭</span><b>Candy world</b><small>Sweet, silly and colourful</small></button>
+        <button class="prompt-card blue" data-prompt="Create an underwater garden with strange plants and friendly sea creatures."><span>🪼</span><b>Ocean dreams</b><small>Float into the deep blue</small></button>
+        <button class="prompt-card yellow" data-prompt="Draw your dream house in the clouds, with a very unusual roof."><span>☁️</span><b>Cloud house</b><small>Build a place in the sky</small></button>
+        <button class="prompt-card green" data-prompt="Make an abstract portrait using only shapes, lines and your favourite colours."><span>🌀</span><b>Shape portrait</b><small>Faces, but make them funky</small></button>
+      </div>
+      <div class="prompt-result" id="promptResult" aria-live="polite">Choose a prompt to reveal your next mini art adventure ✨</div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-sticker">✿</div>
+      <div><span class="eyebrow">A NOTE FROM THE STUDIO</span><h2>Art is not about being perfect.</h2><p>It is about being curious. ARTPLAY is a tiny digital playground where anyone can explore colour, shape, and imagination. Make something weird. Make something wonderful. Most importantly, make it yours.</p></div>
+      <div class="about-doodle">♡<br><small>create<br>more</small></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span>🎨</span> ARTPLAY<span class="dot">.</span></a><span>Made with imagination and a little bit of colour.</span><span>© 2026 ARTPLAY</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
